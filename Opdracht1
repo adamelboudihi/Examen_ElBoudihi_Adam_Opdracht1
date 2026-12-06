@@ -1,0 +1,31 @@
+#importeer alle bibliotheken
+import os
+from datetime import datetime
+
+#Hoofdfolder aanmaken
+os.mkdir("Emailhandtekeningen")
+
+
+#subfolders aanmaken
+os.mkdir("Emailhandtekeningen/IT")
+os.mkdir("Emailhandtekeningen/HR")
+os.mkdir("Emailhandtekeningen/Payroll")
+os.mkdir("Emailhandtekeningen/Finance")
+
+
+#csv bestand aanmaken en aanvullen
+with open("Emailhandtekeningen.csv", "w") as file:
+    file.write("Departement\n")
+    file.write("IT\n")
+    file.write("HR\n")
+    file.write("Payroll\n")
+    file.write("Finance\n")
+
+#lees en schrijfrechten toedienen
+with open("Emailhandtekeningen.csv",mode="a") as file:
+    file.write("")
+
+#logging
+dag = datetime.now()
+with open("Emailhandtekeningen.csv","a") as log:
+    log.write(f"{dag},Aanmaken van folder,subfolder en aanmaakrechten")
